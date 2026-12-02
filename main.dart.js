@@ -84066,7 +84066,7 @@
     _loadAll$0() {
       var $async$goto = 0,
         $async$completer = A._makeAsyncAwaitCompleter(type$.void),
-        $async$self = this, members, t2, t3, t4, t5, t6, videos, t7, t8, t9, t10, t11, t12, tasks, requests, planned, messages, t1;
+        $async$self = this, t1, members, t2, t3, t4, t5, t6, videos, t7, t8, t9, t10, t11, t12, tasks, requests, planned, messages;
       var $async$_loadAll$0 = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
         if ($async$errorCode === 1)
           return A._asyncRethrow($async$result, $async$completer);
@@ -84074,6 +84074,7 @@
           switch ($async$goto) {
             case 0:
               // Function start
+              A.print__debugPrintThrottled$closure().call$1("STEP members fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 2;
@@ -84081,18 +84082,22 @@
             case 2:
               // returning from await.
               members = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_TeamMember);
-              for (t2 = J.get$iterator$ax(members); t2.moveNext$0();) {
-                t3 = t2.get$current();
+              t1 = J.getInterceptor$asx(members);
+              A.print__debugPrintThrottled$closure().call$1("STEP members fetched: " + B.JSInt_methods.toString$0(t1.get$length(members)));
+              t2 = A._setArrayType([], type$.JSArray_TeamMember);
+              for (t1 = t1.get$iterator(members); t1.moveNext$0();) {
+                t3 = t1.get$current();
                 t4 = A._asString(t3.$index(0, "id"));
                 t5 = A._asString(t3.$index(0, "name"));
                 t6 = A._asStringQ(t3.$index(0, "role"));
                 if (t6 == null)
                   t6 = "";
                 t3 = A._asBoolQ(t3.$index(0, "is_agent"));
-                t1.push(new A.TeamMember(t4, t5, t6, t3 === true));
+                t2.push(new A.TeamMember(t4, t5, t6, t3 === true));
               }
-              $async$self._members = t1;
+              $async$self._members = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP members parsed");
+              A.print__debugPrintThrottled$closure().call$1("STEP videos fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 3;
@@ -84100,9 +84105,11 @@
             case 3:
               // returning from await.
               videos = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_VideoItem);
-              for (t2 = J.get$iterator$ax(videos); t2.moveNext$0();) {
-                t3 = t2.get$current();
+              t1 = J.getInterceptor$asx(videos);
+              A.print__debugPrintThrottled$closure().call$1("STEP videos fetched: " + B.JSInt_methods.toString$0(t1.get$length(videos)));
+              t2 = A._setArrayType([], type$.JSArray_VideoItem);
+              for (t1 = t1.get$iterator(videos); t1.moveNext$0();) {
+                t3 = t1.get$current();
                 t4 = J.toString$0$(t3.$index(0, "id"));
                 t5 = A._asString(t3.$index(0, "title"));
                 t6 = A._asStringQ(t3.$index(0, "series"));
@@ -84114,9 +84121,11 @@
                 t10 = A._asStringQ(t3.$index(0, "duration"));
                 t11 = A._asBoolQ(t3.$index(0, "end_screen_done"));
                 t12 = A._asBoolQ(t3.$index(0, "in_playlist"));
-                t1.push(new A.VideoItem(t4, t5, t6, t7, t8, t9, t10, t11 === true, t12 === true, A._asStringQ(t3.$index(0, "playlist_name")), A._asStringQ(t3.$index(0, "video_url"))));
+                t2.push(new A.VideoItem(t4, t5, t6, t7, t8, t9, t10, t11 === true, t12 === true, A._asStringQ(t3.$index(0, "playlist_name")), A._asStringQ(t3.$index(0, "video_url"))));
               }
-              $async$self._videos = t1;
+              $async$self._videos = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP videos parsed");
+              A.print__debugPrintThrottled$closure().call$1("STEP tasks fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 4;
@@ -84124,17 +84133,21 @@
             case 4:
               // returning from await.
               tasks = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_TeamTask);
-              for (t2 = J.get$iterator$ax(tasks); t2.moveNext$0();) {
-                t3 = t2.get$current();
+              t1 = J.getInterceptor$asx(tasks);
+              A.print__debugPrintThrottled$closure().call$1("STEP tasks fetched: " + B.JSInt_methods.toString$0(t1.get$length(tasks)));
+              t2 = A._setArrayType([], type$.JSArray_TeamTask);
+              for (t1 = t1.get$iterator(tasks); t1.moveNext$0();) {
+                t3 = t1.get$current();
                 t4 = J.toString$0$(t3.$index(0, "id"));
                 t5 = A._asString(t3.$index(0, "title"));
                 t6 = A._asString(t3.$index(0, "assignee_id"));
                 t7 = A._asString(t3.$index(0, "created_by_id"));
                 t8 = A.EnumByName_byName(B.List_xMz, A._asString(t3.$index(0, "status")));
-                t1.push(new A.TeamTask(t4, t5, t6, t7, t8, t3.$index(0, "due_date") == null ? null : A.DateTime_parse(A._asString(t3.$index(0, "due_date")))));
+                t2.push(new A.TeamTask(t4, t5, t6, t7, t8, t3.$index(0, "due_date") == null ? null : A.DateTime_parse(A._asString(t3.$index(0, "due_date")))));
               }
-              $async$self._tasks = t1;
+              $async$self._tasks = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP tasks parsed");
+              A.print__debugPrintThrottled$closure().call$1("STEP requests fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 5;
@@ -84142,12 +84155,16 @@
             case 5:
               // returning from await.
               requests = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_UploadRequest);
-              for (t2 = J.get$iterator$ax(requests); t2.moveNext$0();) {
-                t3 = t2.get$current();
-                t1.push(new A.UploadRequest(J.toString$0$(t3.$index(0, "id")), A._asString(t3.$index(0, "video_title")), A._asString(t3.$index(0, "requested_by_id")), A.DateTime_parse(A._asString(t3.$index(0, "created_at"))), A.EnumByName_byName(B.List_HuW, A._asString(t3.$index(0, "status"))), A._asStringQ(t3.$index(0, "note"))));
+              t1 = J.getInterceptor$asx(requests);
+              A.print__debugPrintThrottled$closure().call$1("STEP requests fetched: " + B.JSInt_methods.toString$0(t1.get$length(requests)));
+              t2 = A._setArrayType([], type$.JSArray_UploadRequest);
+              for (t1 = t1.get$iterator(requests); t1.moveNext$0();) {
+                t3 = t1.get$current();
+                t2.push(new A.UploadRequest(J.toString$0$(t3.$index(0, "id")), A._asString(t3.$index(0, "video_title")), A._asString(t3.$index(0, "requested_by_id")), A.DateTime_parse(A._asString(t3.$index(0, "created_at"))), A.EnumByName_byName(B.List_HuW, A._asString(t3.$index(0, "status"))), A._asStringQ(t3.$index(0, "note"))));
               }
-              $async$self._requests = t1;
+              $async$self._requests = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP requests parsed");
+              A.print__debugPrintThrottled$closure().call$1("STEP planned fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 6;
@@ -84155,9 +84172,11 @@
             case 6:
               // returning from await.
               planned = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_PlannedContent);
-              for (t2 = J.get$iterator$ax(planned), t3 = type$.String, t4 = type$.nullable_List_dynamic; t2.moveNext$0();) {
-                t5 = t2.get$current();
+              t1 = J.getInterceptor$asx(planned);
+              A.print__debugPrintThrottled$closure().call$1("STEP planned fetched: " + B.JSInt_methods.toString$0(t1.get$length(planned)));
+              t2 = A._setArrayType([], type$.JSArray_PlannedContent);
+              for (t1 = t1.get$iterator(planned), t3 = type$.String, t4 = type$.nullable_List_dynamic; t1.moveNext$0();) {
+                t5 = t1.get$current();
                 t6 = J.toString$0$(t5.$index(0, "id"));
                 t7 = A._asString(t5.$index(0, "title"));
                 t8 = A.EnumByName_byName(B.List_bEN, A._asString(t5.$index(0, "type")));
@@ -84170,9 +84189,11 @@
                   t11 = "";
                 t5 = t4._as(t5.$index(0, "keywords"));
                 t5 = t5 == null ? null : J.cast$1$0$ax(t5, t3);
-                t1.push(new A.PlannedContent(t6, t7, t8, t9, t10, t11, t5 == null ? B.List_empty0 : t5));
+                t2.push(new A.PlannedContent(t6, t7, t8, t9, t10, t11, t5 == null ? B.List_empty0 : t5));
               }
-              $async$self._planned = t1;
+              $async$self._planned = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP planned parsed");
+              A.print__debugPrintThrottled$closure().call$1("STEP messages fetch");
               t1 = $.$get$Supabase__instance().__Supabase_client_A;
               t1 === $ && A.throwUnnamedLateFieldNI();
               $async$goto = 7;
@@ -84180,10 +84201,13 @@
             case 7:
               // returning from await.
               messages = $async$result;
-              t1 = A._setArrayType([], type$.JSArray_ChatMessage);
-              for (t2 = J.get$iterator$ax(messages); t2.moveNext$0();)
-                t1.push(A.ChatMessage_ChatMessage$fromJson(t2.get$current()));
-              $async$self._messages = t1;
+              t1 = J.getInterceptor$asx(messages);
+              A.print__debugPrintThrottled$closure().call$1("STEP messages fetched: " + B.JSInt_methods.toString$0(t1.get$length(messages)));
+              t2 = A._setArrayType([], type$.JSArray_ChatMessage);
+              for (t1 = t1.get$iterator(messages); t1.moveNext$0();)
+                t2.push(A.ChatMessage_ChatMessage$fromJson(t1.get$current()));
+              $async$self._messages = t2;
+              A.print__debugPrintThrottled$closure().call$1("STEP messages parsed, notifying");
               $async$self.notifyListeners$0();
               // implicit return
               return A._asyncReturn(null, $async$completer);
