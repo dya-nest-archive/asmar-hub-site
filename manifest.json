@@ -1,0 +1,11 @@
+{
+  "name": "Asmar Hub",
+  "short_name": "Asmar Hub",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0E3B2E",
+  "theme_color": "#0E3B2E",
+  "description": "Asmar Hub",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}
